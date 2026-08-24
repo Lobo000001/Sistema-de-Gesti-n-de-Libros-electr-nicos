@@ -1,0 +1,34 @@
+{{define "contenido"}}
+
+<section class="section">
+    <div class="container">
+        <!-- Título Principal -->
+        <h1 class="title is-1 has-text-centered mb-6">Welcome to Chrono Lib</h1>
+
+        <!-- Contenedor de Opciones -->
+        <div class="columns is-centered">
+            
+            <!-- Catálogo de Libros -->
+            <div class="column is-12-mobile is-6-tablet is-4-desktop">
+                <div class="card">
+                    <div class="card-content has-text-centered">
+                        <a href="/lista_libros"  class="title is-5">Catálogo de Libros</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modificar Libros (Agrega, Actualiza y Elimina) -->
+            <div class="column is-12-mobile is-6-tablet is-4-desktop">
+                <div class="card">
+                    <div class="card-content has-text-centered">
+                        <a href="/lista_libros" class="title is-5">Modificar Libros</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+{{end}}

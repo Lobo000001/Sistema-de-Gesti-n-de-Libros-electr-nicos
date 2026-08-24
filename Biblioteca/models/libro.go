@@ -63,7 +63,7 @@ func (l *Libro) Setcategoria(categoria string) {
 
 // Función para crear un nuevo libro en la base de datos-------------------------------------------------------------
 
-func NewLibro(id int, titulo, autor string, anioPublicacion int, categoria string) error {
+func NewLibro(titulo, autor string, anioPublicacion int, categoria string) error {
 
 	// Conectar a la base de datos----------------------------------------------------------------------------------------------
 
@@ -79,7 +79,7 @@ func NewLibro(id int, titulo, autor string, anioPublicacion int, categoria strin
 
 	// Consultar a la base de datos para insertar un nuevo libro-----------------------------------------------------------------------
 
-	sentencia, err := DB.Prepare("INSERT INTO Libro (id, titulo, autor, anioPublicacion, categoria) VALUES (?, ?, ?, ?, ?)")
+	sentencia, err := DB.Prepare("INSERT INTO Libro (titulo, autor, anioPublicacion, categoria) VALUES (?, ?, ?, ?)")
 	if err != nil {
 		log.Println("Error al preparar la sentencia:", err)
 		return err
@@ -88,7 +88,7 @@ func NewLibro(id int, titulo, autor string, anioPublicacion int, categoria strin
 
 	// Ejecutar la sentencia para insertar el libro en la base de datos----------------------------------------------------------
 
-	_, err = sentencia.Exec(id, titulo, autor, anioPublicacion, categoria)
+	_, err = sentencia.Exec(titulo, autor, anioPublicacion, categoria)
 	if err != nil {
 		log.Println("Error al ejecutar la sentencia:", err)
 		return err

@@ -1,0 +1,89 @@
+{{define "contenido"}}
+<div class="container my-6" style="max-width: 900px;">
+    
+    <!-- Encabezado y Botón de Agregar -->
+    <div class="level mb-5">
+        <div class="level-left">
+            <h2 class="title is-3 has-text-weight-bold m-0">
+                <span class="icon-text">
+                    <span class="icon has-text-success">
+                        <i class="fas fa-books"></i>
+                    </span>
+                    <span>Catálogo de Libros</span>
+                </span>
+            </h2>
+        </div>
+        <div class="level-right">
+            <a href="/libro/New" class="button is-success is-rounded">
+                <span class="icon">
+                    <i class="fas fa-plus"></i>
+                </span>
+                <span>Agregar nuevo libro</span>
+            </a>
+        </div>
+    </div>
+
+    {{ if not .}}
+        <!-- Notificación cuando no hay registros -->
+        <div class="notification is-warning is-light has-text-centered p-5">
+            <span class="icon is-large has-text-warning mb-2">
+                <i class="fas fa-exclamation-triangle fa-2x"></i>
+            </span>
+            <p class="is-size-5">Actualmente no existen libros en la base de datos.</p>
+        </div>
+    {{ else }}
+
+        <!-- Tabla dentro de una tarjeta para mayor elegancia -->
+        <div class="card shadow-sm border-light">
+            <div class="card-content p-4">
+                <div class="table-container">
+                    <table class="table is-fullwidth is-striped is-hoverable is-vcentered">
+                        <thead> 
+                            <tr>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th class="has-text-centered">Año</th>
+                                <th>Categoría</th>
+                                <th class="has-text-centered">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{ range . }}
+                            <tr>
+                                <td class="has-text-weight-semibold">{{ .Gettitulo }}</td>
+                                <td>{{ .Getautor }}</td>
+                                <td class="has-text-centered">{{ .GetanioPublicacion }}</td>
+                                <td>
+                                    <span class="tag is-success is-light">{{ .Getcategoria }}</span>
+                                </td>
+                                <td>
+                                    <div class="buttons are-small is-centered">
+                                        <!-- Botón Editar -->
+                                        <a href="/libro/Editar/{{ .Getid}}" class="button is-info is-outlined">
+                                            <span class="icon">
+                                                <i class="fas fa-edit"></i>
+                                            </span>
+                                            <span>Editar</span>
+                                        </a>
+
+                                        <!-- Botón Eliminar corregido con Bulma -->
+                                        <form action="/libro/Delete/{{ .Getid}}" method="POST" onsubmit="return confirm('¿Estás seguro de que deseas eliminar este libro?');">
+                                            <button type="submit" class="button is-danger is-outlined" title="Delete">
+                                                <span class="icon">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </span>
+                                                <span>Eliminar</span>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            {{ end }}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    {{ end }}
+</div>
+{{end}}

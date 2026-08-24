@@ -1,0 +1,113 @@
+{{ define "contenido"}}
+
+  <!-- Encabezado Hero en tono verde combinando con el menú -->
+<section class="hero is-success is-small mb-6 border-radius">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <p class="title is-3 has-text-weight-bold">
+                <span class="icon-text">
+                    <span class="icon">
+                        <i class="fas fa-edit"></i>
+                    </span>
+                    <span>Editar Libro</span>
+                </span>
+            </p>
+            <p class="subtitle is-6 mt-2">Modifica los campos necesarios para actualizar el registro</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contenedor del formulario centrado y con ancho limitado -->
+<div class="container" style="max-width: 600px;">
+    <div class="card shadow-sm border-light">
+        <div class="card-content p-5">
+            <form action="/libro/Editar/{{ .Getid}}" method="post" enctype="multipart/form-data">
+
+                <!-- Campo Título -->
+                <div class="field">
+                    <label class="label">Título</label>
+                    <div class="control has-icons-left">
+                        <input class="input" type="text" name="titulo" value="{{.Gettitulo}}" placeholder="Ingrese el título del libro" required>
+                        <span class="icon is-small is-left">
+                            <i class="fas fa-book"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Campo Autor -->
+                <div class="field">
+                    <label class="label">Autor</label>
+                    <div class="control has-icons-left">
+                        <input class="input" type="text" name="autor" value="{{.Getautor}}" placeholder="Ingrese el nombre del autor del libro" required>
+                        <span class="icon is-small is-left">
+                            <i class="fas fa-user"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Campo Año de Publicación -->
+                <div class="field">
+                    <label class="label">Año de Publicación</label>
+                    <div class="control has-icons-left">
+                        <input class="input" type="number" name="anioPublicacion" value="{{.GetanioPublicacion}}" placeholder="Ej. 2026" required>
+                        <span class="icon is-small is-left">
+                            <i class="fas fa-calendar-alt"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Campo Categoría con selección dinámica -->
+                <div class="field">
+                    <label class="label">Categoría</label>
+                    <div class="control has-icons-left">
+                        <div class="select is-fullwidth">
+                            <select name="categoria" required>
+                                <option value="" disabled>Seleccione una categoría</option>
+                                <option value="Literatura fantástica" {{if eq .Getcategoria "Literatura fantástica"}}selected{{end}}>Literatura fantástica</option>
+                                <option value="Acción" {{if eq .Getcategoria "Acción"}}selected{{end}}>Acción</option>
+                                <option value="Ficción" {{if eq .Getcategoria "Ficción"}}selected{{end}}>Ficción</option>
+                                <option value="Fantasía" {{if eq .Getcategoria "Fantasía"}}selected{{end}}>Fantasía</option>
+                                <option value="Terror" {{if eq .Getcategoria "Terror"}}selected{{end}}>Terror</option>
+                                <option value="Romántica" {{if eq .Getcategoria "Romántica"}}selected{{end}}>Romántica</option>
+                                <option value="Aventuras" {{if eq .Getcategoria "Aventuras"}}selected{{end}}>Aventuras</option>
+                                <option value="Periodismo" {{if eq .Getcategoria "Periodismo"}}selected{{end}}>Periodismo</option>
+                                <option value="Ensayo" {{if eq .Getcategoria "Ensayo"}}selected{{end}}>Ensayo</option>
+                                <option value="Autoayuda" {{if eq .Getcategoria "Autoayuda"}}selected{{end}}>Autoayuda</option>
+                                <option value="Biografía" {{if eq .Getcategoria "Biografía"}}selected{{end}}>Biografía</option>
+                                <option value="Autobiografía" {{if eq .Getcategoria "Autobiografía"}}selected{{end}}>Autobiografía</option>
+                            </select>
+                        </div>
+                        <span class="icon is-small is-left">
+                            <i class="fas fa-tags"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción (Guardar y Cancelar) -->
+                <div class="field is-grouped mt-5">
+                    <div class="control is-expanded">
+                        <button type="submit" class="button is-success is-fullwidth">
+                            <span class="icon">
+                                <i class="fas fa-save"></i>
+                            </span>
+                            <span>Guardar Cambios</span>
+                        </button>
+                    </div>
+
+                    
+                    <div class="control">
+                        <a href="javascript:history.back()" class="button is-light is-fullwidth">
+                            <span class="icon">
+                                <i class="fas fa-arrow-left"></i>
+                            </span>
+                            <span>Cancelar</span>
+                        </a>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{{end}}

@@ -1,0 +1,67 @@
+{{ define "base" }}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrono Lib</title>
+
+    <!---- Libreria de estilos-->
+    <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+>
+
+</head>
+<body>
+        
+    <!---contenido dinamico--->
+
+ <!-- Menú de Navegación  -->
+<nav class="navbar is-success custom-navbar" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="/">
+            <strong>Chrono Lib</strong>
+        </a>
+
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasicExample" class="navbar-menu">
+        <div class="navbar-start">
+            <a href="/lista_libros" class="navbar-item">Catálogo</a>
+            <a class="navbar-item">Nosotros</a>
+        </div>
+    </div>
+</nav>
+
+<!--  ampliar el menú  -->
+<style>
+.custom-navbar {
+    min-height: 5.5rem; /* Aumenta la altura de la barra */
+}
+.custom-navbar .navbar-item {
+    font-size: 1.15rem; /* Letras más grandes */
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+.custom-navbar .navbar-brand > .navbar-item {
+    font-size: 1.35rem; /* Logo más grande */
+}
+</style>
+
+    {{ block "contenido" . }}
+    
+    
+    
+    
+    {{ end }}
+
+</body>
+</html>
+{{ end }}
